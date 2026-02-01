@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik+Mono+One&display=swap');
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: white;
+    font-family: 'Rubik Mono One', sans-serif;
+    /* Better for Russian pixel-ish look */
+    overflow: hidden;
+}
+
+#game-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle, #0a0a0a 0%, #000 100%);
+}
+
+.scene {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.scene.active {
+    display: flex;
+}
+
+/* Scene 1: Dialogue */
+#dialogue-box {
+    width: 85%;
+    max-width: 700px;
+    background: linear-gradient(135deg, rgba(20, 20, 20, 0.95), rgba(5, 5, 5, 0.95));
+    padding: 40px;
+    text-align: left;
+    line-height: 1.8;
+    border: 4px double #444;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.05), inset 0 0 10px rgba(0, 0, 0, 0.5);
+    position: relative;
+    border-radius: 4px;
+}
+
+#dialogue-text {
+    font-size: 18px;
+    min-height: 80px;
+    color: #eee;
+    text-shadow: 2px 2px 0px #000;
+}
+
+#advance-prompt {
+    font-size: 12px;
+    color: #555;
+    margin-top: 25px;
+    text-align: right;
+    font-family: 'Press Start 2P', cursive;
+    letter-spacing: 1px;
+    animation: blink 1.2s infinite ease-in-out;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Scene 2: Corridor */
+#corridor-scene {
+    background: #000;
+}
+
+#game-canvas {
+    background: #050505;
+    image-rendering: pixelated;
+    display: block;
+    width: 1000px;
+    height: 562px;
+    box-shadow: 0 0 100px rgba(0, 0, 0, 1);
+}
+
+#floating-text {
+    position: absolute;
+    pointer-events: none;
+    font-size: 20px;
+    color: rgba(255, 255, 255, 0.3);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Fade Overlay */
+#fade-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 2s ease-in-out;
+}
+
+#fade-overlay.visible {
+    opacity: 1;
+}

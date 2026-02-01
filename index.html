@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Horror Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="game-container">
+        <!-- Scene 1: Dialogue -->
+        <div id="dialogue-scene" class="scene active">
+            <div id="dialogue-box">
+                <p id="dialogue-text"></p>
+                <div id="advance-prompt">Press Space to continue</div>
+            </div>
+        </div>
+
+        <!-- Scene 2: Corridor -->
+        <div id="corridor-scene" class="scene">
+            <canvas id="game-canvas"></canvas>
+            <div id="floating-text"></div>
+        </div>
+
+        <!-- Overlay for fade effects -->
+        <div id="fade-overlay"></div>
+    </div>
+    <audio id="audio-knock" src="audio/knock.mp3"></audio>
+    <script src="game.js"></script>
+</body>
+
+</html>
